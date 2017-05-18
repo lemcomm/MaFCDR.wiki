@@ -13,4 +13,4 @@ Debian 8
 ## Part 3 - Downloading and Installing M&F
 
 
-# Part 4 - Initializing the Game World
+## Part 4 - Initializing the Game World
