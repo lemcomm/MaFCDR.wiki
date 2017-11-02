@@ -1,3 +1,3 @@
 The Might & Fealty code is easily expanded to include the usage of multiple different resource types, either sticking to the original four (food, wood, metal, wealth) in the original release, or adding as many as you want through the LoadResourceData file and adding them to the building requires in the LoadBuildingData file.
 
-If all you want to do is add the resource to the game, the game itself will take care of loading it against every region's data the next time you run a full turn.
+If all you want to do is add the resource to the game, the game itself will take care of loading it against every region's data the next time you run a full turn, as part of the maf:process:economy command, by it calling the maf:worker:economy command. This in turn will trigger several functions of the Economy Service, but most importantly updateSupplyAndStorage, which will generate missing resource entities for a given settlement. 
