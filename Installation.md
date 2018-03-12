@@ -20,5 +20,15 @@ First, you need to download the master repository to a directory and unpack it. 
 
 Second, download PHP Composer to that directory and to /var/www/maf/src/Calitarus/MessagingBundle. Yes, we know you should only need to do it once, but we've not fully integrated the MessagingBundle just yet.
 
+Highly W.i.P.
+
+Run the following commands in order, from the
+
+php composer.phar install
+php app/console assets:install
+php app/console doctrine:generate:entities BM2 --no-backup
+php app/console doctrine:generate:entities Calitarus --no-backup
+php app/console doctrine:schema:create
+
 ## Part 4 - Initializing the Game World
 WiP
