@@ -8,3 +8,8 @@ So, Symfony can itself be complex sometimes, and M&F adds a whole layer of compl
 
 ## Symfony Itself
 * Forms: If you're using the query builder to grab a list, make sure to include a use statement for "Doctrine\ORM\EntityRepository"
+
+## Web Servers
+* Update the game only to have a wall of text in a red box saying you're missing a database column that should no longer be referenced? Delete the symfony cache, rebuild the symfony cache, reassign rights for the web user to said cache, restart Apache2. The first 2 reset Symfony2's awareness of it's code, the last step makes sure Apache2 has the right code in memory.
+* That didn't fix it: re-upload a bare bone entity file for whatever had the value you removed, rebuild the entity files for the game, and then do the steps above.
+* That still didn't work: Contact Andrew.
