@@ -14,14 +14,14 @@ HDD with atleast 1GB of free space.
 `sudo apt-get install python-paste`  
 `sudo apt-get install qgis-server`  
 `sudo apt-get install postgresql-9.5` -- You could, probably run this game using MySQL, but you'll need to figure out what GIS extension it uses and replace the line below with with the appropriate package.  
-apt-get install postgis
+`sudo apt-get install postgis`  
 
 ## part 2 - Configuring Supporting Software
 M&F is setup to run in basically any operating environment, but it works best if PHP is given access to sufficient quantities of RAM and allowed atleast a thousand variables for apache users (this allows users to manage sufficient numbers of soldiers--we're working on making soldiers more user friendly, so this may change). More RAM lets the turn processing happen faster and in fewer database actions, while more variables allows users to field more soldiers.
 
 If you're using a local database, you'll also want to setup PostgreSQL to have a user and database for M&F. We recommend calling them both "maf", as it keeps things simpler. You could skip on giving  This can be done pretty simply just by using the following commands:
 
-`sudo su - postgres`  
+`sudo su postgres`  
 `psql`  
 `CREATE ROLE maf LOGIN CREATEDB PASSWORD 'yourpasswordhere'`  
 `\q`  
