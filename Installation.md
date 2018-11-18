@@ -61,4 +61,29 @@ Hopefully, that will run error-free. If it does encounter errors, well, contact 
 >secret: ThisTokenIsNotSoSecretChangeIt - Make it random, long, and something you'll never remember. And yes, you should totally change it from the default.
 
 ## Part 4 - Initializing the Game World
-WiP
+At this point, its best to test your configuration. The easiest way to do this, if you're installing it locally, is to navigate to the maf directory and have PHP start a server up, then navigate to 127.0.0.1:8000 in the machine's browser and see if the homepage will load.
+
+`cd /var/www/maf/`  
+`php app/console server:start`
+
+If you get no CSS (no style information), run the following command from that directory:
+
+`php app/console assets:install`
+
+Assuming you now have style, you can run the following commands to build the entity data.
+
+`php app/console doctrine:generate:entities BM2 --no-backup`  
+`php app/console doctrine:generate:entities Calitarus --no-backup`
+
+Assuming that didn't error out (it shouldn't), you'll need to either import a database or start a new one. Ideally, you'll be able to get a starter database you can import from someone on the M&F dev team that has the basics to start the game. If you're feeling adventurous though, you can start your own and connect it to your own GIS server (or just reuse our map, I guess, with different settlement info).
+
+>Info on creating a DB goes here.
+
+At this point, you should have a user account to log in with. Go ahead and click login on the M&F landing page, fill out the boxes, and press submit. If you get a blank page going nowhere, restart your machine. This means PHP isn't loading the PDO drivers correctly.
+
+Now, depending on which repository or fork you've downloaded, or when we generated the most recent development database, you'll need to make sure it's all in sync. So let's check that now:
+
+`php app/console doctrine:schema:update --dump-sql`
+
+Normally, that will generate the following 13 lines:
+
