@@ -7,13 +7,13 @@ A CPU -- This mostly determines how fast the game turns will process. Faster is 
 HDD with atleast 1GB of free space.
 
 ## Part 1 - Installing Supporting Software
-apt-get install Apache2  
-apt-get install php5 -- PHP7 support is currently being tested.  
-apt-get install php-dom -- (Soon, php7.0-xml)
-apt-get install python-flup  
-apt-get install python-paste
-apt-get install qgis-server
-apt-get install postgresql-9.5 -- You could, probably run this game using MySQL, but you'll need to figure out what GIS extension it uses and replace the line below with with the appropriate package.  
+`sudo apt-get install Apache2`    
+`sudo apt-get install php5` -- PHP7 support is currently being tested.  
+`sudo apt-get install php-dom` -- (Soon, php7.0-xml)  
+`sudo apt-get install python-flup`  
+`sudo apt-get install python-paste`  
+`sudo apt-get install qgis-server`  
+`sudo apt-get install postgresql-9.5` -- You could, probably run this game using MySQL, but you'll need to figure out what GIS extension it uses and replace the line below with with the appropriate package.  
 apt-get install postgis
 
 ## part 2 - Configuring Supporting Software
@@ -21,10 +21,10 @@ M&F is setup to run in basically any operating environment, but it works best if
 
 If you're using a local database, you'll also want to setup PostgreSQL to have a user and database for M&F. We recommend calling them both "maf", as it keeps things simpler. You could skip on giving  This can be done pretty simply just by using the following commands:
 
-`sudo su - postgres`
-`psql`
-`CREATE ROLE maf LOGIN CREATEDB PASSWORD 'yourpasswordhere'`
-`\q`
+`sudo su - postgres`  
+`psql`  
+`CREATE ROLE maf LOGIN CREATEDB PASSWORD 'yourpasswordhere'`  
+`\q`  
 `exit`
 
 And yes, you should change that to a password you'll remember--you'll need it later.
@@ -35,7 +35,8 @@ First, you need to download the [master repository](https://github.com/MaFCDT/Ma
 Second, download [PHP Composer](https://getcomposer.org/download/) to /var/www/maf/.
 
 Now, we tell composer to install the game!  
-php composer.phar install
+
+`php composer.phar install`
 
 Hopefully, that will run error-free. If it does encounter errors, well, contact one of us and we'll help you through it. If all goes well, it'll be prompting you for some information, which we'll explain below what your options are for each:
 
