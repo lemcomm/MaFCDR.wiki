@@ -87,3 +87,27 @@ Now, depending on which repository or fork you've downloaded, or when we generat
 
 Normally, that will generate the following 13 lines:
 
+> ALTER TABLE poi ALTER geom TYPE geometry(Polygon);
+> ALTER TABLE cliff ALTER path TYPE geometry(LineString);
+> ALTER TABLE ship ALTER location TYPE geometry(Point);
+> ALTER TABLE battle ALTER location TYPE geometry(Point);
+> ALTER TABLE playercharacter ALTER location TYPE geometry(Point);
+> ALTER TABLE playercharacter ALTER travel TYPE geometry(LineString);
+> ALTER TABLE geofeature ALTER location TYPE geometry(Point);
+> ALTER TABLE battlereport ALTER location TYPE geometry(Point);
+> ALTER TABLE river ALTER course TYPE geometry(LineString);
+> ALTER TABLE road ALTER path TYPE geometry(LineString);
+> ALTER TABLE geodata ALTER center TYPE geometry(Point);
+> ALTER TABLE geodata ALTER poly TYPE geometry(Polygon);
+> ALTER TABLE dungeonmonstertype ALTER class TYPE TEXT;
+
+If it generates anything more than that, your database is out of sync with the game code. Run the following command:
+
+`php app/console doctrine:schema:update --force`
+
+It should return something like: 
+
+> Updating database schema...
+> Database schema updated successfully! "14" queries were executed
+
+At this point, you should be able to select a character to play, and the game should be fully functional.
