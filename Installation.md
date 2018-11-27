@@ -3,8 +3,8 @@ Might & Fealty was designed to run on a Debian Server using Apache2, PHP5, Pytho
 ## Minimum System Requirements (Lowest Known Functional Configuration)
 Debian 8  
 A CPU -- This mostly determines how fast the game turns will process. Faster is better. More cores will only assist the users (as their sessions can be on other cores, but the game turns will not.)
-1GB RAM -- This is a guess mostly, but apache will load the entire game and database to memory. The game is a few dozen megabytes, but the database is several hundred.
-HDD with atleast 1GB of free space.
+4 GB RAM -- This is a guess mostly, but apache will load the entire game and database to memory. The game is a few dozen megabytes, but the database is several hundred.
+HDD with atleast 1GB of free space. -- This is mostly to allow space for the statistics logging, which will in time take upt he bulk of your database--stats and messages anyways.
 
 ## Part 1 - Installing Supporting Software
 `sudo apt-get install Apache2`    
