@@ -17,3 +17,7 @@ So, Symfony can itself be complex sometimes, and M&F adds a whole layer of compl
 * Still not working: restart the server.
 * That still didn't work: Contact Andrew.
 * Update the game only to have a white page after submitting login credentials with no errors otherwise? Restart the server to clear the doctrine cache.
+
+## Major Server Upgrades
+* Follow the instructions of your OS for OS upgrades.
+* For DB upgrades, especially for postgres, do not use pg_restore. The game's existing pg_dump functions just fine, but for rebuilding use `psql -d [db] -va -f [file].sql`. Due to how postgis works, you'll probably have to drop the database and restore from a backup. Just accept it.
