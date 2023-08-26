@@ -9,7 +9,6 @@ Might & Fealty was designed to run on a Debian Server using Apache2, PHP5, Pytho
 ## Part 1 - Installing Supporting Software
 Bare essentials to get this running.
 
-* `sudo apt-get install Apache2`    
 * `sudo apt-get install php7` -- Versions 7.0, 7.1, and 7.2 are supported. Anything higher breaks Symfony. ReMaF supports PHP8+.  
 * `sudo apt-get install php-dom`  
 * `sudo apt-get install postgresql-9.5` -- You could, probably run this game using MySQL, but you'll need to figure out what GIS extension it uses and replace the line below with with the appropriate package.  
@@ -22,6 +21,11 @@ If you just want to code, the game will automatically point itself at the live g
 * `sudo apt-get install python-flup`
 * `sudo apt-get install python-paste`
 * `sudo apt-get install qgis-server`
+
+### Part 1.2 - If you want to setup your own webserver
+You will also need apache, and to talk to Andrew about what needs to be in the site file for M&F. We're not going to include that here.
+
+* `sudo apt-get install Apache2`    
 
 ## Part 2 - Configuring Supporting Software
 M&F is setup to run in basically any operating environment, but it works best if PHP is given access to sufficient quantities of RAM and allowed atleast a thousand variables for apache users (this allows users to manage sufficient numbers of soldiers--we're working on making soldiers more user friendly, so this may change).
