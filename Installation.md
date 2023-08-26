@@ -11,7 +11,7 @@ Bare essentials to get this running.
 
 * `sudo apt-get install php7` -- Versions 7.0, 7.1, and 7.2 are supported. Anything higher breaks Symfony. ReMaF supports PHP8+.  
 * `sudo apt-get install php-dom`  
-* `sudo apt-get install postgresql-9.5` -- You could, probably run this game using MySQL, but you'll need to figure out what GIS extension it uses and replace the line below with with the appropriate package.  
+* `sudo apt-get install postgresql-9.6` -- Yes, this is old, we know. I'd love to update it, but the game is kind of a house of cards. Also, you could, probably run this game using MySQL, but you'll need to figure out what GIS extension it uses and replace the line below with with the appropriate package.  
 * `sudo apt-get install postgis`  
 * `sudo apt-get install php-pgsql`  
 
