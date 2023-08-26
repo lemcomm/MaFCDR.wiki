@@ -15,17 +15,17 @@ Bare essentials to get this running.
 * `sudo apt-get install postgis`  
 * `sudo apt-get install php-pgsql`  
 
-### Part 1.1 - If you want your own map server ##
+### Part 1.1 - Map Server (Optional)
 If you just want to code, the game will automatically point itself at the live game's QGIS server, so you won't need these. If you're feeling adventurous though, you can setup your own.
 
 * `sudo apt-get install python-flup`
 * `sudo apt-get install python-paste`
 * `sudo apt-get install qgis-server`
 
-### Part 1.2 - If you want to setup your own webserver
+### Part 1.2 - Web Server (Optional)
 You will also need apache, and to talk to Andrew about what needs to be in the site file for M&F. We're not going to include that here.
 
-* `sudo apt-get install Apache2`    
+* `sudo apt-get install Apache2`
 
 ## Part 2 - Configuring Supporting Software
 M&F is setup to run in basically any operating environment, but it works best if PHP is given access to sufficient quantities of RAM and allowed atleast a thousand variables for apache users (this allows users to manage sufficient numbers of soldiers--we're working on making soldiers more user friendly, so this may change).
