@@ -9,19 +9,19 @@ Might & Fealty was designed to run on a Debian Server using Apache2, PHP5, Pytho
 ## Part 1 - Installing Supporting Software
 Bare essentials to get this running.
 
-`sudo apt-get install Apache2`    
-`sudo apt-get install php7` -- Versions 7.0, 7.1, and 7.2 are supported. Anything higher breaks Symfony. ReMaF supports PHP8+.  
-`sudo apt-get install php-dom`  
-`sudo apt-get install postgresql-9.5` -- You could, probably run this game using MySQL, but you'll need to figure out what GIS extension it uses and replace the line below with with the appropriate package.  
-`sudo apt-get install postgis`  
-`sudo apt-get install php-pgsql`  
+* `sudo apt-get install Apache2`    
+* `sudo apt-get install php7` -- Versions 7.0, 7.1, and 7.2 are supported. Anything higher breaks Symfony. ReMaF supports PHP8+.  
+* `sudo apt-get install php-dom`  
+* `sudo apt-get install postgresql-9.5` -- You could, probably run this game using MySQL, but you'll need to figure out what GIS extension it uses and replace the line below with with the appropriate package.  
+* `sudo apt-get install postgis`  
+* `sudo apt-get install php-pgsql`  
 
-## Part 1.1 - If you want your own map server ##
+### Part 1.1 - If you want your own map server ##
 If you just want to code, the game will automatically point itself at the live game's QGIS server, so you won't need these. If you're feeling adventurous though, you can setup your own.
 
-`sudo apt-get install python-flup`*  
-`sudo apt-get install python-paste`*  
-`sudo apt-get install qgis-server`*  
+* `sudo apt-get install python-flup`
+* `sudo apt-get install python-paste`
+* `sudo apt-get install qgis-server`
 
 ## Part 2 - Configuring Supporting Software
 M&F is setup to run in basically any operating environment, but it works best if PHP is given access to sufficient quantities of RAM and allowed atleast a thousand variables for apache users (this allows users to manage sufficient numbers of soldiers--we're working on making soldiers more user friendly, so this may change).
@@ -30,15 +30,23 @@ More RAM lets the turn processing happen faster and in fewer database actions, w
 
 If you're using a local database, you'll also want to setup PostgreSQL to have a user and database for M&F. We recommend calling them both "maf", as it keeps things simpler. You could skip on giving  This can be done pretty simply just by using the following commands:
 
-`sudo su postgres`  
-`psql`  
-`CREATE ROLE maf LOGIN CREATEDB PASSWORD 'yourpasswordhere'`  
-`\q`  
-`exit`
+* `sudo su postgres` -- Login as psql super user
+* `psql` -- Launch PSQL
+* `CREATE ROLE maf LOGIN CREATEDB PASSWORD 'yourpasswordhere'`  -- Create custom user role.
+* `\q`  -- Quit PSQL
+* `createdb -O maf maf` -- Create "maf" database with ownership give to "maf" user.
+* `exit` -- Exit psql super user
 
 And yes, you should change that to a password you'll remember--you'll need it later.
 
-## Part 3 - Downloading and Installing M&F
+## Part 3 - Loading the database
+
+Thankfully, we store the developer database code in the exact same format we use for backups, so once you have a copy of the map database, which we'll assume is `maf-dev-db.sql.gz`, you can follow the below instructions:
+
+* `gzip -d maf-dev-db.sql.gz` -- Decompress the SQL file.
+* `psql -d maf -va -f maf-dev-db.sql` -- Run the SQL file against the "maf" database. This will generate a couple errors as certain users may be missing from our database--it shouldn't cause any issues.
+
+## Part 4 - Downloading and Installing M&F
 
 First, you need to download the [master repository](https://github.com/MaFCDT/MaFCDR/tree/master) to a directory and unpack it. Other branches or forks may not be functional or at all working. We're going to assume /var/www/maf/ as the directory for the purposes of this install.
 
@@ -46,9 +54,9 @@ Second, download [PHP Composer](https://getcomposer.org/download/) to /var/www/m
 
 Now, we tell composer to install the game!  
 
-`php composer.phar install`
+* `php composer.phar install`
 
-Hopefully, that will run error-free. If it does encounter errors, well, contact one of us and we'll help you through it. If all goes well, it'll be prompting you for some information, which we'll explain below what your options are for each:
+This may error out, but this is expected, as the game is missing vital information needed to do things. If all goes well, it'll be prompting you for some information, which we'll explain below what your options are for each:
 
 >database_driver: pdo_pgsql -- The database driver used to access the database. If you're using PostgreSQL, then it's pdo_pgsql.  
 >database_host: 127.0.0.1 -- Host IP of the database. Yes, you could host your SQL server elsewhere. If it's on the same machine, which we recommend, then either LOCALHOST or 127.0.0.1 is fine for this. If it's elsewhere, enter the IP of that machine.  
@@ -57,66 +65,84 @@ Hopefully, that will run error-free. If it does encounter errors, well, contact 
 >database_user: root - Name of the database user to use to access above database. This should not be root. We recommend 'maf'.
 >database_password: something - The password for the above user. You should've set this up when you created the database and user earlier.
 
->mailer_transport:  smtp - Options are: none, smtp, or sendmail. M&F itself uses sendmail, which means that things are sent immediately by the local machine, rather than put into a spool for sending local or elsewhere. You can use whatever you like though. Even google, for this, if you like.  
+>mailer_transport:  none - Options are: none, smtp, or sendmail. M&F itself uses smtp, which means that things are sent immediately by the local machine via a remote SMTP server. You can use whatever you like though. Even google, for this, if you like.  
 >mailer_host:       ~ - hostname or IP of your mailer host.  
 >mailer_port:       25 - Depends on your host. If "sendmail" above, leave this empty.  
 >mailer_authmode:   login - Depends on your host. If "sendmail" above, leave this empty.  
 >mailer_encryption: null - Depends on your host. If "sendmail" above, set to null.  
 >mailer_user:       ~ - Depends on your host.  
 >mailer_password:   ~ - Depends on your host. If "sendmail" above, set to null.  
->mailer_disable:    false - Master switch for sending mails or not. If set to true, game will not generate emails to be sent. Set to true for development environments where you aren't testing the mailer settings.
+>mailer_disable:    true - Master switch for sending mails or not. If set to true, game will not generate emails to be sent. Set to true for development environments where you aren't testing the mailer settings.
 
 >locale:            en - language locale.
 >secret: ThisTokenIsNotSoSecretChangeIt - Make it random, long, and something you'll never remember. And yes, you should totally change it from the default.
 
-## Part 4 - Initializing the Game World
-At this point, its best to test your configuration. The easiest way to do this, if you're installing it locally, is to navigate to the maf directory and have PHP start a server up, then navigate to 127.0.0.1:8000 in the machine's browser and see if the homepage will load.
+## Part 5 - Initializing the Game World
+While M&F is fairly tolerant towards having no in-game data, there are certain tables it requires exists in order to semi-function, a few of which **must** have atleast one entry.
 
-`cd /var/www/maf/`  
-`php app/console server:start`
+### Part 5.1 - Building the Rest of the Database
+So, lets build that database, and by that we mean lets tell Doctrine to do it for us. First, lets make sure it can talk to the database right:
+
+* `php app/console doctrine:schema:update --dump-sql`
+
+If that dumps out hundreds and hundreds of lines of create and alter table commands, excellent! There should be over 1000 of them, and that's what we want. It means Doctrine can not only talk to the database, but knows what it needs to do to bring it up to what the game expects!
+
+* `php app/console doctrine:schema:update --force`
+
+### Part 5.2 - Loading Type Data
+The Development database doesn't include the basic type data, so next we can load those in:
+
+* `php app/console doctrine:fixtures:load --append`
+
+This should generate less than 20 lines of console output, telling you it's loading in different DataFixture files. If you drop --append and do the confirmation, you'll need to drop the database and rebuild it, because you've dumped your map data. Sorry.
+
+### Part 5.3 - Setting GeoFeature type data
+
+Next, you need to run a single simple command inside the SQL database you made earlier. For simplicity, we'll do this as the PSQL super user.
+
+* `sudo su postgres` -- Login as psql super user
+* `psql -d maf` -- Connect to the maf database
+* `update geofeature set type_id = (select id from types.featuretype where name = 'settlement');` -- Set the feature type IDs for the existing settlement features to the correct feature type ID, now that relations exist again.
+* `\q` -- Logout of the database
+* `exit` -- Logout of psql super user
+
+### Part 5.4 - Creating a User
+You will need some credentials to log into your own instance, so run the following command and provide the requested data.
+
+* `php app/console fos:user:create`
+
+If you want to test GM or Admin sides, you'll also need to run:
+
+* `php app/console fos:user:promote`
+
+And assign the appropriate role you wish to test.
+
+### Part 5.5 - Essential Data
+At this point, its best to test your configuration. The easiest way to do this, if you're installing it locally, is to navigate to the maf directory and have PHP start a server up, then navigate to 127.0.0.1:8000/en/ in the machine's browser and see if the homepage will load.
+
+* `cd /var/www/maf/`  
+* `php app/console server:start`
 
 If you get no CSS (no style information), run the following command from that directory:
 
-`php app/console assets:install`
+* `php app/console assets:install`
 
 Assuming you now have style, you can run the following commands to build the entity data.
 
-`php app/console doctrine:generate:entities BM2 --no-backup`  
-`php app/console doctrine:generate:entities Calitarus --no-backup`
-
-Assuming that didn't error out (it shouldn't), you'll need to either import a database or start a new one. Ideally, you'll be able to get a starter database you can import from someone on the M&F dev team that has the basics to start the game. If you're feeling adventurous though, you can start your own and connect it to your own GIS server (or just reuse our map, I guess, with different settlement info).
-
->Info on creating a DB goes here.
+* `php app/console doctrine:generate:entities BM2 --no-backup` 
 
 At this point, you should have a user account to log in with. Go ahead and click login on the M&F landing page, fill out the boxes, and press submit. If you get a blank page going nowhere, restart your machine. This means PHP isn't loading the PDO drivers correctly.
 
-Now, depending on which repository or fork you've downloaded, or when we generated the most recent development database, you'll need to make sure it's all in sync. So let's check that now:
+You will probably get an offset error at this point, because the game expects some UpdateNote to already exist. So lets make one:
 
-`php app/console doctrine:schema:update --dump-sql`
+* `sudo su postgres`
+* `psql -d maf`
+* `insert into updatenote (id, ts, version, title, text) values (1, 'now', '1.0.0.0', 'Dev Instance', 'Filler Text');`
 
-Normally, that will generate the following 13 lines:
+Stay logged in for now, but refresh that page that errored earlier. You should be able to create a character now. There are no places, but once we get to the point of choosing an arrival location, simple go back to the terminal you have open for the SQL and run the following:
 
-> ALTER TABLE poi ALTER geom TYPE geometry(Polygon);
-> ALTER TABLE cliff ALTER path TYPE geometry(LineString);
-> ALTER TABLE ship ALTER location TYPE geometry(Point);
-> ALTER TABLE battle ALTER location TYPE geometry(Point);
-> ALTER TABLE playercharacter ALTER location TYPE geometry(Point);
-> ALTER TABLE playercharacter ALTER travel TYPE geometry(LineString);
-> ALTER TABLE geofeature ALTER location TYPE geometry(Point);
-> ALTER TABLE battlereport ALTER location TYPE geometry(Point);
-> ALTER TABLE river ALTER course TYPE geometry(LineString);
-> ALTER TABLE road ALTER path TYPE geometry(LineString);
-> ALTER TABLE geodata ALTER center TYPE geometry(Point);
-> ALTER TABLE geodata ALTER poly TYPE geometry(Polygon);
-> ALTER TABLE dungeonmonstertype ALTER class TYPE TEXT;
+* `update playercharacter set location = (select location from geofeature where id = 855), alive = true, retired = false where id = 1;`
+* `\q`
+* `exit`
 
-If it generates anything more than that, your database is out of sync with the game code. Run the following command:
-
-`php app/console doctrine:schema:update --force`
-
-It should return something like: 
-
-> Updating database schema...
-> Database schema updated successfully! "14" queries were executed
-
-At this point, you should be able to select a character to play, and the game should be fully functional.
+This will put your character outside, but in the same spot as the, at the time of writing this, settlement of Bonrick. From here you can do whatever it is you wish.
