@@ -1,15 +1,15 @@
 Might & Fealty was designed to run on a Debian Server using Apache2, PHP5, Python, Tilecache, and PostgreSQL, with additional installations of a QGIS Server, Graphviz, and the libraries required to connect them all to each other. Installation on other OS's may be doable (Ubuntu, for instance), but are not officially supported. This installation guide will assume you're loading everything on to a freshly installed copy of Debian 8, and logged in as a user with sudo privileges.
 
 ## Minimum System Requirements (Lowest Known Functional Configuration)
-Debian 8  
-A CPU -- This mostly determines how fast the game turns will process. Faster is better. More cores will only assist the users (as their sessions can be on other cores, but the game turns will not.)
-4 GB RAM -- This is a guess mostly, but apache will load the entire game and database to memory. The game is a few dozen megabytes, but the database is several hundred.
-HDD with atleast 1GB of free space. -- This is mostly to allow space for the statistics logging, which will in time take upt he bulk of your database--stats and messages anyways.
+* Debian 8  
+* A CPU -- This mostly determines how fast the game turns will process. Faster is better. More cores will only assist the users (as their sessions can be on other cores, but the game turns will not.)
+* 4 GB RAM -- This is a guess mostly, but apache will load the entire game and database to memory. The game is a few dozen megabytes, but the database is several hundred.
+* HDD with atleast 1GB of free space. -- This is mostly to allow space for the statistics logging, which will in time take upt he bulk of your database--stats and messages anyways.
 
 ## Part 1 - Installing Supporting Software
 `sudo apt-get install Apache2`    
-`sudo apt-get install php5` -- PHP7 support is currently being tested.  
-`sudo apt-get install php-dom` -- (Soon, php7.0-xml)  
+`sudo apt-get install php7` -- Versions 7.0, 7.1, and 7.2 are supported. Anything higher breaks Symfony. ReMaF supports PHP8+.  
+`sudo apt-get install php-dom`  
 `sudo apt-get install python-flup`*  
 `sudo apt-get install python-paste`*  
 `sudo apt-get install qgis-server`*  
