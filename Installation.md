@@ -11,7 +11,7 @@ Bare essentials to get this running.
 
 * `sudo apt-get install php7` -- Versions 7.0, 7.1, and 7.2 are supported. Anything higher breaks Symfony. ReMaF supports PHP8+.  
 * `sudo apt-get install php-dom`  
-* `sudo apt-get install postgresql-9.6` -- Yes, this is old, we know. I'd love to update it, but the game is kind of a house of cards. Also, you could, probably run this game using MySQL, but you'll need to figure out what GIS extension it uses and replace the line below with with the appropriate package.  
+* `sudo apt-get install postgresql-9.6` -- Yes, this is old, we know. I'd love to update it, but the game is kind of a house of cards. 
 * `sudo apt-get install postgis`  
 * `sudo apt-get install php-pgsql`  
 
@@ -36,7 +36,7 @@ If you're using a local database, you'll also want to setup PostgreSQL to have a
 
 * `sudo su postgres` -- Login as psql super user
 * `psql` -- Launch PSQL
-* `CREATE ROLE maf LOGIN CREATEDB PASSWORD 'yourpasswordhere'`  -- Create custom user role.
+* `CREATE ROLE maf LOGIN CREATEDB PASSWORD 'yourpasswordhere';`  -- Create custom user role.
 * `\q`  -- Quit PSQL
 * `createdb -O maf maf` -- Create "maf" database with ownership give to "maf" user.
 * `exit` -- Exit psql super user
@@ -62,24 +62,24 @@ Now, we tell composer to install the game!
 
 This may error out, but this is expected, as the game is missing vital information needed to do things. If all goes well, it'll be prompting you for some information, which we'll explain below what your options are for each:
 
->database_driver: pdo_pgsql -- The database driver used to access the database. If you're using PostgreSQL, then it's pdo_pgsql.  
->database_host: 127.0.0.1 -- Host IP of the database. Yes, you could host your SQL server elsewhere. If it's on the same machine, which we recommend, then either LOCALHOST or 127.0.0.1 is fine for this. If it's elsewhere, enter the IP of that machine.  
->database_port: 5432 - Port used to access the database. If it's local, this is 5432, unless you've messed with configs somewhere in your postgres install. If it's remote, probably 5433.  
->database_name: maf - Name of the database to access that will store your game data.  
->database_user: root - Name of the database user to use to access above database. This should not be root. We recommend 'maf'.
->database_password: something - The password for the above user. You should've set this up when you created the database and user earlier.
+* database_driver: pdo_pgsql -- The database driver used to access the database. If you're using PostgreSQL, then it's pdo_pgsql.  
+* database_host: 127.0.0.1 -- Host IP of the database. Yes, you could host your SQL server elsewhere. If it's on the same machine, which we recommend, then either LOCALHOST or 127.0.0.1 is fine for this. If it's elsewhere, enter the IP of that machine.  
+* database_port: 5432 - Port used to access the database. If it's local, this is 5432, unless you've messed with configs somewhere in your postgres install. If it's remote, probably 5433.  
+* database_name: maf - Name of the database to access that will store your game data.  
+* database_user: root - Name of the database user to use to access above database. This should not be root. We recommend 'maf'.
+* database_password: something - The password for the above user. You should've set this up when you created the database and user earlier.
 
->mailer_transport:  none - Options are: none, smtp, or sendmail. M&F itself uses smtp, which means that things are sent immediately by the local machine via a remote SMTP server. You can use whatever you like though. Even google, for this, if you like.  
->mailer_host:       ~ - hostname or IP of your mailer host.  
->mailer_port:       25 - Depends on your host. If "sendmail" above, leave this empty.  
->mailer_authmode:   login - Depends on your host. If "sendmail" above, leave this empty.  
->mailer_encryption: null - Depends on your host. If "sendmail" above, set to null.  
->mailer_user:       ~ - Depends on your host.  
->mailer_password:   ~ - Depends on your host. If "sendmail" above, set to null.  
->mailer_disable:    true - Master switch for sending mails or not. If set to true, game will not generate emails to be sent. Set to true for development environments where you aren't testing the mailer settings.
+* mailer_transport:  none - Options are: none, smtp, or sendmail. M&F itself uses smtp, which means that things are sent immediately by the local machine via a remote SMTP server. You can use whatever you like though. Even google, for this, if you like.  
+* mailer_host:       ~ - hostname or IP of your mailer host.  
+* mailer_port:       25 - Depends on your host. If "sendmail" above, leave this empty.  
+* mailer_authmode:   login - Depends on your host. If "sendmail" above, leave this empty.  
+* mailer_encryption: null - Depends on your host. If "sendmail" above, set to null.  
+* mailer_user:       ~ - Depends on your host.  
+* mailer_password:   ~ - Depends on your host. If "sendmail" above, set to null.  
+* mailer_disable:    true - Master switch for sending mails or not. If set to true, game will not generate emails to be sent. Set to true for development environments where you aren't testing the mailer settings.
 
->locale:            en - language locale.
->secret: ThisTokenIsNotSoSecretChangeIt - Make it random, long, and something you'll never remember. And yes, you should totally change it from the default.
+* locale:            en - language locale.
+* secret: ThisTokenIsNotSoSecretChangeIt - Make it random, long, and something you'll never remember. And yes, you should totally change it from the default.
 
 ## Part 5 - Initializing the Game World
 While M&F is fairly tolerant towards having no in-game data, there are certain tables it requires exists in order to semi-function, a few of which **must** have atleast one entry.
